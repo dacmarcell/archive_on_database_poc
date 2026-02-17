@@ -17,8 +17,6 @@ return new class extends Migration
             $table->string("record_id");
             $table->json("data");
             $table->timestampTz("archived_at")->useCurrent();
-            $table->string("caused_by_table")->nullable();
-            $table->string("caused_by_id")->nullable();
             $table->timestamps();
         });
 
