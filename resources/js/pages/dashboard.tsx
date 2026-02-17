@@ -31,8 +31,8 @@ export default function Dashboard() {
                         <CardTitle>Customers</CardTitle>
                         <Badge variant="secondary">
                             {isLoading
-                                ? 'Carregando...'
-                                : `${customers.length} registros`}
+                                ? 'Loading...'
+                                : `${customers.length} registr${customers.length !== 1 ? 'ies' : 'y'}`}
                         </Badge>
                     </CardHeader>
 
@@ -99,7 +99,7 @@ export default function Dashboard() {
                                 <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
                                 <div className="relative flex h-40 items-center justify-center">
                                     <p className="text-sm text-muted-foreground">
-                                        Nenhum customer cadastrado.
+                                        No customers registered.
                                     </p>
                                 </div>
                             </div>
