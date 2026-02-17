@@ -14,6 +14,17 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
 ];
 
+function formatDate(dateString: string): string {
+    const date = new Date(dateString);
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const year = date.getFullYear();
+    const hours = String(date.getHours()).padStart(2, '0');
+    const minutes = String(date.getMinutes()).padStart(2, '0');
+
+    return `${day}/${month}/${year}, ${hours}:${minutes}`;
+}
+
 export default function Archives() {
     const { archivesResponse } = useArchives(true);
     const archives = archivesResponse?.data ?? [];
@@ -65,7 +76,9 @@ export default function Archives() {
                                                     {archive.record_id}
                                                 </p>
                                                 <p className="truncate text-xs text-muted-foreground">
-                                                    {archive.archived_at}
+                                                    {formatDate(
+                                                        archive.archived_at,
+                                                    )}
                                                 </p>
                                             </div>
                                         </div>
