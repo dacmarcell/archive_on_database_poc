@@ -61,7 +61,7 @@ export default function Archives() {
                                             </Badge>
                                             <div className="min-w-0">
                                                 <p className="truncate text-sm font-medium">
-                                                    Registro #
+                                                    Registry #
                                                     {archive.record_id}
                                                 </p>
                                                 <p className="truncate text-xs text-muted-foreground">

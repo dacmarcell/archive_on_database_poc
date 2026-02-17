@@ -185,12 +185,12 @@ export default function Dashboard() {
                                 <DialogContent>
                                     <DialogHeader>
                                         <DialogTitle>
-                                            Confirmar exclusao
+                                            Confirm Deletion
                                         </DialogTitle>
                                         <DialogDescription>
                                             {customerToDelete
-                                                ? `Tem certeza que deseja excluir ${customerToDelete.name}? Essa acao nao pode ser desfeita.`
-                                                : 'Tem certeza que deseja excluir este customer?'}
+                                                ? `Are you sure you want to delete ${customerToDelete.name}? This action cannot be undone.`
+                                                : 'Are you sure you want to delete this customer?'}
                                         </DialogDescription>
                                     </DialogHeader>
                                     <DialogFooter>
@@ -200,7 +200,7 @@ export default function Dashboard() {
                                             onClick={closeDeleteModal}
                                             disabled={isDeleting}
                                         >
-                                            Cancelar
+                                            Cancel
                                         </Button>
                                         <Button
                                             type="button"
@@ -209,8 +209,8 @@ export default function Dashboard() {
                                             disabled={isDeleting}
                                         >
                                             {isDeleting
-                                                ? 'Excluindo...'
-                                                : 'Excluir'}
+                                                ? 'Deleting...'
+                                                : 'Delete'}
                                         </Button>
                                     </DialogFooter>
                                 </DialogContent>
