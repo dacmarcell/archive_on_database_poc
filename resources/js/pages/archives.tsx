@@ -1,6 +1,13 @@
 import { Head } from '@inertiajs/react';
+import { ChevronDown } from 'lucide-react';
+import { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+    Collapsible,
+    CollapsibleContent,
+    CollapsibleTrigger,
+} from '@/components/ui/collapsible';
 import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
 import { Skeleton } from '@/components/ui/skeleton';
 import AppLayout from '@/layouts/app-layout';
@@ -29,6 +36,19 @@ export default function Archives() {
     const { archivesResponse } = useArchives(true);
     const archives = archivesResponse?.data ?? [];
     const isLoading = archivesResponse === null;
+    const [openItems, setOpenItems] = useState<Set<number>>(new Set());
+
+    const toggleItem = (index: number) => {
+        setOpenItems((prev) => {
+            const newSet = new Set(prev);
+            if (newSet.has(index)) {
+                newSet.delete(index);
+            } else {
+                newSet.add(index);
+            }
+            return newSet;
+        });
+    };
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
@@ -62,30 +82,59 @@ export default function Archives() {
                         ) : archives.length > 0 ? (
                             <div className="space-y-2">
                                 {archives.map((archive, index) => (
-                                    <div
+                                    <Collapsible
                                         key={`${archive.table_name}-${archive.record_id}-${archive.archived_at}-${index}`}
-                                        className="flex flex-col gap-2 rounded-lg border p-3 sm:flex-row sm:items-center sm:justify-between"
+                                        open={openItems.has(index)}
+                                        onOpenChange={() => toggleItem(index)}
                                     >
-                                        <div className="flex min-w-0 items-center gap-3">
-                                            <Badge variant="secondary">
-                                                {archive.table_name}
-                                            </Badge>
-                                            <div className="min-w-0">
-                                                <p className="truncate text-sm font-medium">
-                                                    Registry #
-                                                    {archive.record_id}
-                                                </p>
-                                                <p className="truncate text-xs text-muted-foreground">
-                                                    {formatDate(
-                                                        archive.archived_at,
-                                                    )}
-                                                </p>
-                                            </div>
+                                        <div className="rounded-lg border">
+                                            <CollapsibleTrigger className="flex w-full items-center justify-between p-3 transition-colors hover:bg-accent/50">
+                                                <div className="flex min-w-0 flex-1 items-center gap-3">
+                                                    <Badge variant="secondary">
+                                                        {archive.table_name}
+                                                    </Badge>
+                                                    <div className="min-w-0">
+                                                        <p className="truncate text-sm font-medium">
+                                                            Registry #
+                                                            {archive.record_id}
+                                                        </p>
+                                                        <p className="truncate text-xs text-muted-foreground">
+                                                            {formatDate(
+                                                                archive.archived_at,
+                                                            )}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                                <div className="flex items-center gap-2">
+                                                    <Badge variant="outline">
+                                                        Archived
+                                                    </Badge>
+                                                    <ChevronDown
+                                                        className={`size-4 text-muted-foreground transition-transform ${
+                                                            openItems.has(index)
+                                                                ? 'rotate-180'
+                                                                : ''
+                                                        }`}
+                                                    />
+                                                </div>
+                                            </CollapsibleTrigger>
+
+                                            <CollapsibleContent>
+                                                <div className="border-t bg-muted/30 p-3">
+                                                    <p className="mb-2 text-xs font-semibold text-muted-foreground uppercase">
+                                                        Archived Data
+                                                    </p>
+                                                    <pre className="overflow-x-auto rounded-md bg-background p-3 text-xs">
+                                                        {JSON.stringify(
+                                                            archive.data,
+                                                            null,
+                                                            2,
+                                                        )}
+                                                    </pre>
+                                                </div>
+                                            </CollapsibleContent>
                                         </div>
-                                        <Badge variant="outline">
-                                            Archived
-                                        </Badge>
-                                    </div>
+                                    </Collapsible>
                                 ))}
                             </div>
                         ) : (
