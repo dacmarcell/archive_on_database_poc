@@ -14,12 +14,13 @@ return new class extends Migration
         CREATE OR REPLACE FUNCTION archive_on_delete()
         RETURNS trigger AS $$
         BEGIN
-            INSERT INTO archives (id, table_name, record_id, data)
+            INSERT INTO archives (id, table_name, record_id, data, created_at)
             VALUES (
                 nextval('archives_id_seq'),
                 TG_TABLE_NAME,
                 OLD.id::text,
-                row_to_json(OLD)
+                row_to_json(OLD),
+                NOW()
             );
             RETURN OLD;
         END
