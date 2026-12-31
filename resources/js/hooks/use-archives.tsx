@@ -1,19 +1,23 @@
-import { Archive } from '@/types/archives';
-import { FetchRecord } from '@/types/default-records';
 import { useCallback, useEffect, useState } from 'react';
+import type { Archive } from '@/types/archives';
+import type { FetchRecord } from '@/types/default-records';
+
+async function requestArchives(): Promise<FetchRecord<Archive>> {
+    const response = await fetch('/api/archives');
+
+    if (!response.ok) {
+        throw new Error('Failed to fetch archives');
+    }
+
+    return response.json();
+}
 
 export default function useArchives(canFetch = false) {
     const [archivesResponse, setArchivesResponse] =
         useState<FetchRecord<Archive> | null>(null);
 
     const fetchArchives = useCallback(async () => {
-        const response = await fetch('/api/archives');
-
-        if (!response.ok) {
-            throw new Error('Failed to fetch archives');
-        }
-
-        const data: FetchRecord<Archive> = await response.json();
+        const data = await requestArchives();
         setArchivesResponse(data);
 
         return data;
@@ -30,9 +34,23 @@ export default function useArchives(canFetch = false) {
     }, []);
 
     useEffect(() => {
-        if (canFetch) {
-            fetchArchives();
+        if (!canFetch) {
+            return;
         }
+
+        let active = true;
+
+        requestArchives()
+            .then((data) => {
+                if (active) {
+                    setArchivesResponse(data);
+                }
+            })
+            .catch(console.error);
+
+        return () => {
+            active = false;
+        };
     }, [canFetch]);
 
     return { fetchArchives, deleteArchive, archivesResponse };

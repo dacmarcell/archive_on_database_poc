@@ -10,9 +10,9 @@ import {
 } from '@/components/ui/collapsible';
 import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
 import { Skeleton } from '@/components/ui/skeleton';
+import useArchives from '@/hooks/use-archives';
 import AppLayout from '@/layouts/app-layout';
 import type { BreadcrumbItem } from '@/types';
-import useArchives from '@/hooks/use-archives';
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
@@ -32,14 +32,14 @@ function formatDate(dateString: string): string {
     return `${day}/${month}/${year}, ${hours}:${minutes}`;
 }
 
-function formatValue(value: any): string {
+function formatValue(value: unknown): string {
     if (value === null) return 'null';
     if (value === undefined) return 'undefined';
     if (typeof value === 'object') return JSON.stringify(value);
     return String(value);
 }
 
-function parseArchiveData(data: any): Record<string, any> {
+function parseArchiveData(data: unknown): Record<string, unknown> {
     if (typeof data === 'string') {
         try {
             return JSON.parse(data);
@@ -47,7 +47,7 @@ function parseArchiveData(data: any): Record<string, any> {
             return { raw: data };
         }
     }
-    return data;
+    return data as Record<string, unknown>;
 }
 
 export default function Archives() {

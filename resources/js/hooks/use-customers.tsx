@@ -1,19 +1,23 @@
-import { CreateCustomer, Customer } from '@/types/customers';
-import { FetchRecord } from '@/types/default-records';
 import { useCallback, useEffect, useState } from 'react';
+import type { CreateCustomer, Customer } from '@/types/customers';
+import type { FetchRecord } from '@/types/default-records';
+
+async function requestCustomers(): Promise<FetchRecord<Customer>> {
+    const response = await fetch('/api/customers');
+
+    if (!response.ok) {
+        throw new Error('Failed to fetch customers');
+    }
+
+    return response.json();
+}
 
 export default function useCustomers(canFetch = false) {
     const [customersResponse, setCustomersResponse] =
         useState<FetchRecord<Customer> | null>(null);
 
     const fetchCustomers = useCallback(async () => {
-        const response = await fetch('/api/customers');
-
-        if (!response.ok) {
-            throw new Error('Failed to fetch customers');
-        }
-
-        const data: FetchRecord<Customer> = await response.json();
+        const data = await requestCustomers();
         setCustomersResponse(data);
 
         return data;
@@ -72,9 +76,23 @@ export default function useCustomers(canFetch = false) {
     }, []);
 
     useEffect(() => {
-        if (canFetch) {
-            fetchCustomers();
+        if (!canFetch) {
+            return;
         }
+
+        let active = true;
+
+        requestCustomers()
+            .then((data) => {
+                if (active) {
+                    setCustomersResponse(data);
+                }
+            })
+            .catch(console.error);
+
+        return () => {
+            active = false;
+        };
     }, [canFetch]);
 
     return {
