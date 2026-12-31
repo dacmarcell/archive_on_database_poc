@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Archive;
 use App\Models\Customer;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -16,6 +17,7 @@ class ArchiveCustomerOnDeleteTest extends TestCase
         $customer = Customer::factory()->create();
         $other = Customer::factory()->create();
 
+        $this->actingAs(User::factory()->create());
         $this->deleteJson("/api/customers/{$customer->id}")->assertNoContent();
 
         $this->assertModelMissing($customer);

@@ -8,7 +8,10 @@ Route::get('/ping', function () {
     return response()->json(['message' => 'API funcionando']);
 });
 
-Route::apiResource('customers', CustomerController::class);
+// O grupo "web" traz a sessão do login e a proteção CSRF para o frontend.
+Route::middleware(['web', 'auth', 'verified'])->group(function () {
+    Route::apiResource('customers', CustomerController::class);
 
-Route::get('/archives', [ArchiveController::class, 'index']);
-Route::delete('/archives/{archive}', [ArchiveController::class,'destroy']);
+    Route::get('/archives', [ArchiveController::class, 'index']);
+    Route::delete('/archives/{archive}', [ArchiveController::class, 'destroy']);
+});

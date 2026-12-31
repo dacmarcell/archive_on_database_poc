@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
+import { apiFetch } from '@/lib/api';
 import type { CreateCustomer, Customer } from '@/types/customers';
 import type { FetchRecord } from '@/types/default-records';
 
 async function requestCustomers(): Promise<FetchRecord<Customer>> {
-    const response = await fetch('/api/customers');
+    const response = await apiFetch('/api/customers');
 
     if (!response.ok) {
         throw new Error('Failed to fetch customers');
@@ -24,7 +25,7 @@ export default function useCustomers(canFetch = false) {
     }, []);
 
     const fetchCustomer = useCallback(async (id: number) => {
-        const response = await fetch(`/api/customers/${id}`);
+        const response = await apiFetch(`/api/customers/${id}`);
 
         if (!response.ok) {
             throw new Error('Failed to fetch customer');
@@ -35,7 +36,7 @@ export default function useCustomers(canFetch = false) {
     }, []);
 
     const createCustomer = useCallback(async (payload: CreateCustomer) => {
-        const response = await fetch('/api/customers', {
+        const response = await apiFetch('/api/customers', {
             method: 'POST',
             body: JSON.stringify(payload),
         });
@@ -50,7 +51,7 @@ export default function useCustomers(canFetch = false) {
 
     const updateCustomer = useCallback(
         async (id: number, payload: Partial<CreateCustomer>) => {
-            const response = await fetch(`/api/customers/${id}`, {
+            const response = await apiFetch(`/api/customers/${id}`, {
                 method: 'PUT',
                 body: JSON.stringify(payload),
             });
@@ -66,7 +67,7 @@ export default function useCustomers(canFetch = false) {
     );
 
     const deleteCustomer = useCallback(async (id: number) => {
-        const response = await fetch(`/api/customers/${id}`, {
+        const response = await apiFetch(`/api/customers/${id}`, {
             method: 'DELETE',
         });
 
