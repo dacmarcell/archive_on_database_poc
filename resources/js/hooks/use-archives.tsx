@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
+import { apiFetch } from '@/lib/api';
 import type { Archive } from '@/types/archives';
 import type { FetchRecord } from '@/types/default-records';
 
 async function requestArchives(): Promise<FetchRecord<Archive>> {
-    const response = await fetch('/api/archives');
+    const response = await apiFetch('/api/archives');
 
     if (!response.ok) {
         throw new Error('Failed to fetch archives');
@@ -24,7 +25,7 @@ export default function useArchives(canFetch = false) {
     }, []);
 
     const deleteArchive = useCallback(async (id: number) => {
-        const response = await fetch(`/api/archives/${id}`, {
+        const response = await apiFetch(`/api/archives/${id}`, {
             method: 'DELETE',
         });
 
